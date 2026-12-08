@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy &amp; Terms — WakeUp Bell</title>
+  <meta name="description" content="Privacy Policy and Terms & Conditions for WakeUp Bell Android app by Leovantage Web Studio (Gulesh Patel)." />
+  <link rel="icon" type="image/png" href="wakeup-bell-logo.png" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+      --accent: #E06D00;
+      --accent-soft: #FFF7ED;
+      --link: #0369A1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0B0E14;
+        --surface: #121721;
+        --surface-muted: #1A2130;
+        --border: #262E3F;
+        --text: #E8ECF4;
+        --text-muted: #B0B8C9;
+        --text-subtle: #8590A6;
+        --accent: #FF8C00;
+        --accent-soft: rgba(255, 140, 0, 0.12);
+        --link: #38BDF8;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .brand-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .brand-dev {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      display: block;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .header-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Page Shell */
+    .layout {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    /* Desktop Sidebar TOC */
+    .toc {
+      position: sticky;
+      top: 88px;
+      font-size: 0.86rem;
+    }
+
+    .toc-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-subtle);
+      margin-bottom: 10px;
+    }
+
+    .toc ul {
+      list-style: none;
+      border-left: 1px solid var(--border);
+    }
+
+    .toc li a {
+      display: block;
+      padding: 6px 0 6px 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      margin-left: -1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc li a:hover {
+      color: var(--text);
+      border-left-color: var(--accent);
+    }
+
+    .toc-divider {
+      margin: 10px 0 10px 14px;
+      border: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Document Article */
+    .doc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 44px;
+      min-width: 0;
+      width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .doc-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+
+    .doc-kicker {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .doc-lead {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .app-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 24px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.88rem;
+    }
+
+    .app-meta div span {
+      color: var(--text-subtle);
+      display: block;
+      font-size: 0.76rem;
+    }
+
+    .app-meta div strong {
+      color: var(--text);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 36px 0 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 86px;
+    }
+
+    h2.first-section {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    h3 {
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin: 22px 0 8px;
+      color: var(--text);
+      scroll-margin-top: 86px;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    ul {
+      margin: 8px 0 16px 20px;
+      color: var(--text-muted);
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--surface-muted);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    a {
+      color: var(--link);
+    }
+
+    .note {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin: 14px 0 18px;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    /* Clean Permissions Table */
+    .table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-muted);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    td {
+      color: var(--text-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .contact-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+    }
+
+    .site-footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px 36px;
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Tablet & Mobile */
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px 16px 48px;
+      }
+
+      .toc {
+        display: none;
+      }
+
+      .doc {
+        padding: 24px 20px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .header-inner {
+        padding: 12px 16px;
+      }
+
+      .header-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+      }
+
+      .app-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .doc {
+        padding: 20px 16px;
+        border-radius: 10px;
+      }
+
+      th, td {
+        padding: 9px 10px;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <img class="brand-logo" src="wakeup-bell-logo.png" alt="WakeUp Bell Logo" />
+        <div>
+          <div class="brand-name">WakeUp Bell</div>
+          <span class="brand-dev">by Leovantage Web Studio</span>
+        </div>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#permissions">Permissions</a>
+        <a href="#terms">Terms &amp; Conditions</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="top" class="layout">
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">Contents</div>
+      <ul>
+        <li><a href="#privacy-policy">Privacy Policy</a></li>
+        <li><a href="#data-collection">Information &amp; Storage</a></li>
+        <li><a href="#permissions">Permissions Used</a></li>
+        <li><a href="#data-sharing">Data Sharing &amp; Deletion</a></li>
+        <li><a href="#children">Children's Privacy</a></li>
+        <li><hr class="toc-divider" /></li>
+        <li><a href="#terms">Terms &amp; Conditions</a></li>
+        <li><a href="#contact">Contact Developer</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc">
+      <header class="doc-header">
+        <div class="doc-kicker">Legal Documentation · Effective December 9, 2026</div>
+        <h1>WakeUp Bell Privacy Policy &amp; Terms of Use</h1>
+        <p class="doc-lead">
+          This page explains how the <strong>WakeUp Bell</strong> Android application handles your data and device permissions,
+          along with the terms governing your use of the app.
+        </p>
+
+        <div class="app-meta">
+          <div>
+            <span>App Name</span>
+            <strong>WakeUp Bell</strong>
+          </div>
+          <div>
+            <span>Developer</span>
+            <strong>Gulesh Patel (Leovantage Web Studio)</strong>
+          </div>
+          <div>
+            <span>Package Name</span>
+            <strong><code>com.wakelock.ai</code></strong>
+          </div>
+          <div>
+            <span>Contact Email</span>
+            <strong><a href="mailto:info@leovantagewebstudio.com">info@leovantagewebstudio.com</a></strong>
+          </div>
+        </div>
+      </header>
+
+      <h2 id="privacy-policy" class="first-section">Privacy Policy</h2>
+      <p>
+        <strong>Leovantage Web Studio</strong> (founded by <strong>Gulesh Patel</strong>) built the <strong>WakeUp Bell</strong> app
+        as an offline-first utility application. We respect your privacy and designed WakeUp Bell so that it works entirely on your own device
+        without user accounts, remote servers, or third-party tracking.
+      </p>
+
+      <h3 id="data-collection">1. Information Collection and Local Storage</h3>
+      <p>
+        WakeUp Bell does <strong>not</strong> collect, transmit, sell, or share any personal information.
+        We do not integrate advertising SDKs, analytics trackers, or remote crash-reporting services.
+      </p>
+      <p>All app settings and mission data stay locally on your phone using Android Room Database and Jetpack DataStore:</p>
+      <ul>
+        <li><strong>Alarm Settings:</strong> Alarm times, labels, repeat weekdays or specific dates, gradual volume preferences, and snooze limits.</li>
+        <li><strong>Registered QR &amp; Barcodes:</strong> Barcode/QR string values and custom labels you explicitly save for alarm dismissal.</li>
+        <li><strong>Post-Alarm Launcher Preferences:</strong> Your chosen morning app package name, launch delay, and optional playlist/deep-link URL.</li>
+      </ul>
+
+      <h3 id="permissions">2. Android Permissions and Purpose</h3>
+      <p>WakeUp Bell requests device permissions strictly to provide alarm, QR verification, and optional anti-cheat features:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Permission / Capability</th>
+              <th>Why WakeUp Bell Uses It</th>
+              <th>Sent Off Device?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>CAMERA</code></td>
+              <td>Scans QR codes and barcodes in real time to register items and dismiss ringing alarms. No photos or videos are saved or uploaded.</td>
+              <td>No (On-device only)</td>
+            </tr>
+            <tr>
+              <td>Photo Picker &amp; Audio Picker</td>
+              <td>Reads only the specific QR image or local audio file (<code>.mp3</code>, <code>.wav</code>, <code>.m4a</code>, <code>.ogg</code>) that you manually choose.</td>
+              <td>No (On-device only)</td>
+            </tr>
+            <tr>
+              <td><code>QUERY_ALL_PACKAGES</code></td>
+              <td>Lists launchable apps locally so you can pick an app (e.g., Spotify or YouTube) for the optional Post-Alarm App Launcher.</td>
+              <td>No (On-device only)</td>
+            </tr>
+            <tr>
+              <td><code>BIND_ACCESSIBILITY_SERVICE</code> (Optional)</td>
+              <td>Active only when an alarm is ringing to prevent power-off menus or force-close screens from bypassing a wake-up mission. Does not read messages, passwords, or financial data.</td>
+              <td>No (On-device only)</td>
+            </tr>
+            <tr>
+              <td><code>BIND_DEVICE_ADMIN</code> (Optional)</td>
+              <td>Optional safeguard to prevent accidental uninstallation while Anti-Cheat protection is enabled. Can be deactivated anytime in Android Settings.</td>
+              <td>No (On-device only)</td>
+            </tr>
+            <tr>
+              <td>Exact Alarms, Full-Screen Intent &amp; Overlay</td>
+              <td>Wakes the screen reliably at scheduled alarm times and keeps the dismissal screen visible over the lock screen.</td>
+              <td>No (On-device only)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>Accessibility Service Disclosure:</strong> Enabling Accessibility Service is completely optional.
+        When turned on by you, WakeUp Bell monitors only system window events during an active alarm ring to keep the alarm screen on top.
+        It never collects, logs, or transmits screen text, keystrokes, or personal content.
+      </div>
+
+      <h3 id="data-sharing">3. Data Sharing, Retention &amp; Deletion</h3>
+      <p>
+        We never share or sell any user data to third parties. If you enable the Post-Alarm App Launcher, WakeUp Bell simply fires a standard
+        Android launch intent to open the app you selected on your phone.
+      </p>
+      <p>You can delete your data at any time:</p>
+      <ul>
+        <li>Remove individual alarms or registered QR/barcodes directly inside WakeUp Bell.</li>
+        <li>Clear all app data via <strong>Android Settings → Apps → WakeUp Bell → Storage → Clear data</strong>.</li>
+        <li>Uninstalling WakeUp Bell permanently deletes all locally stored data from your device.</li>
+      </ul>
+
+      <h3 id="children">4. Children's Privacy</h3>
+      <p>
+        WakeUp Bell is not directed toward children under the age of 13 and does not knowingly collect personal information from anyone.
+      </p>
+
+      <h3 id="policy-updates">5. Changes to This Privacy Policy</h3>
+      <p>
+        If we update WakeUp Bell's functionality or permissions in future releases, we will update this page and change the effective date shown at the top.
+      </p>
+
+      <h2 id="terms">Terms &amp; Conditions</h2>
+      <p>
+        By installing or using <strong>WakeUp Bell</strong>, you agree to the following terms:
+      </p>
+
+      <h3>1. Intended Use &amp; User Responsibility</h3>
+      <p>
+        WakeUp Bell is a personal alarm and productivity tool. Because alarms require completing your configured QR/barcode mission before stopping,
+        you are responsible for keeping a registered QR/barcode reachable, checking your device battery, and testing your alarm setup before relying on
+        time-sensitive schedules.
+      </p>
+
+      <h3>2. Device &amp; Operating System Limitations</h3>
+      <p>
+        Android manufacturers apply different battery-optimization and background-execution rules. Please verify that required permissions
+        (Exact Alarms, Notifications, Camera, and Full-Screen Lock Wake) are granted in <strong>Anti-Cheat Protection</strong> for reliable ringing.
+      </p>
+
+      <h3>3. Intellectual Property</h3>
+      <p>
+        The WakeUp Bell name, logo, and application code are the property of <strong>Leovantage Web Studio (Gulesh Patel)</strong>.
+        You may not redistribute, decompile, or repackage the application without permission.
+      </p>
+
+      <h3>4. Disclaimer &amp; Limitation of Liability</h3>
+      <p>
+        WakeUp Bell is provided <em>"as is"</em> and <em>"as available"</em> without warranties of any kind, express or implied.
+        To the fullest extent permitted by law, Leovantage Web Studio and Gulesh Patel shall not be liable for missed alarms, missed appointments,
+        device malfunctions, or issues arising from third-party applications launched after dismissal.
+      </p>
+
+      <h2 id="contact">Contact Us</h2>
+      <p>
+        If you have any questions about this Privacy Policy, Terms &amp; Conditions, or WakeUp Bell, please contact us:
+      </p>
+      <div class="contact-box">
+        <strong>Developer:</strong> Gulesh Patel · Leovantage Web Studio<br />
+        <strong>Application:</strong> WakeUp Bell (<code>com.wakelock.ai</code>)<br />
+        <strong>Email:</strong> <a href="mailto:info@leovantagewebstudio.com">info@leovantagewebstudio.com</a>
+      </div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 Leovantage Web Studio (Gulesh Patel)</span>
+    <span>WakeUp Bell · Privacy Policy &amp; Terms</span>
+  </footer>
+
+</body>
+</html>
