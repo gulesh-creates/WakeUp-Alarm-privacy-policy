@@ -439,6 +439,7 @@
         <li><a href="#privacy-policy">Privacy Policy</a></li>
         <li><a href="#data-collection">Information &amp; Storage</a></li>
         <li><a href="#permissions">Permissions Used</a></li>
+        <li><a href="#location-privacy">Location &amp; Geofencing</a></li>
         <li><a href="#data-sharing">Data Sharing &amp; Deletion</a></li>
         <li><a href="#children">Children's Privacy</a></li>
         <li><hr class="toc-divider" /></li>
@@ -449,7 +450,7 @@
 
     <article class="doc">
       <header class="doc-header">
-        <div class="doc-kicker">Legal Documentation · Effective December 9, 2026</div>
+        <div class="doc-kicker">Legal Documentation · Effective December 27, 2026</div>
         <h1>WakeUp Bell Privacy Policy &amp; Terms of Use</h1>
         <p class="doc-lead">
           This page explains how the <strong>WakeUp Bell</strong> Android application handles your data and device permissions,
@@ -490,7 +491,8 @@
       </p>
       <p>All app settings and mission data stay locally on your phone using Android Room Database and Jetpack DataStore:</p>
       <ul>
-        <li><strong>Alarm Settings:</strong> Alarm times, labels, repeat weekdays or specific dates, gradual volume preferences, and snooze limits.</li>
+        <li><strong>Alarm &amp; Mission Settings:</strong> Alarm times, labels, repeat weekdays or specific dates, gradual volume preferences, snooze limits, and configured wake-up missions (QR/barcode, Walk Steps &amp; Walk Steps Backup, Math Solving, Phone Shake, and Memory Pattern Grid).</li>
+        <li><strong>Saved Location Zones (Optional):</strong> Only if you enable <em>Location Guard</em> on an alarm, the chosen location label, target coordinates (latitude/longitude), and zone radius are stored locally on your device.</li>
         <li><strong>Registered QR &amp; Barcodes:</strong> Barcode/QR string values and custom labels you explicitly save for alarm dismissal.</li>
         <li><strong>Post-Alarm Launcher Preferences:</strong> Your chosen morning app package name, launch delay, and optional playlist/deep-link URL.</li>
       </ul>
@@ -538,8 +540,23 @@
               <td>Wakes the screen reliably at scheduled alarm times and keeps the dismissal screen visible over the lock screen.</td>
               <td>No (On-device only)</td>
             </tr>
+            <tr>
+              <td><code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code> &amp; <code>ACCESS_BACKGROUND_LOCATION</code> (Optional)</td>
+              <td>Used only when you enable <strong>Location Guard</strong> on an alarm. Evaluates on-device geofence zones so location-linked alarms ring only within your chosen area (e.g., hostel), auto-pause when you leave, and auto-reactivate when you return—even while the app is closed.</td>
+              <td>No (On-device only)</td>
+            </tr>
+            <tr>
+              <td>Motion Sensor (Accelerometer — No Extra Permission)</td>
+              <td>Used strictly in real time while an alarm is actively ringing for <strong>Walk Steps</strong>, <strong>Walk Steps Backup</strong> (on QR alarms), and <strong>Phone Shake</strong> missions. WakeUp Bell does not request <code>ACTIVITY_RECOGNITION</code> and never stores or transmits step or fitness history.</td>
+              <td>No (On-device only)</td>
+            </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="note">
+        <strong>Location &amp; Background Location Disclosure:</strong> Location access is completely optional and is never used for advertising, analytics, or background tracking history.
+        When Location Guard is turned on for an alarm, WakeUp Bell monitors geofence entry/exit transitions and checks current coordinates on your device (even in the background if you grant "Allow all the time") strictly to pause alarms outside your saved zone and resume them when you return. Coordinates remain solely on your phone.
       </div>
 
       <div class="note">
@@ -548,24 +565,35 @@
         It never collects, logs, or transmits screen text, keystrokes, or personal content.
       </div>
 
-      <h3 id="data-sharing">3. Data Sharing, Retention &amp; Deletion</h3>
+      <h3 id="location-privacy">3. Location &amp; Background Location (Location Guard)</h3>
+      <p>
+        WakeUp Bell includes an optional <strong>Location Guard</strong> feature that lets you restrict specific alarms to a chosen area
+        (such as your hostel or home campus) so those alarms remain active inside that area and automatically deactivate when you leave.
+      </p>
+      <ul>
+        <li><strong>Foreground Location (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>):</strong> Used only when you capture GPS coordinates or check your current zone status inside the app or when an alarm triggers.</li>
+        <li><strong>Background Location (<code>ACCESS_BACKGROUND_LOCATION</code>):</strong> Optional permission ("Allow all the time") used strictly for on-device geofencing so WakeUp Bell can automatically deactivate alarms when you travel outside your saved location and reactivate them when you return—even while the app is closed.</li>
+        <li><strong>Zero Server Uploads:</strong> Saved coordinates, location labels, and geofence enter/exit states stay 100% offline inside your phone's local Room database and are never transmitted, sold, or logged as movement history.</li>
+      </ul>
+
+      <h3 id="data-sharing">4. Data Sharing, Retention &amp; Deletion</h3>
       <p>
         We never share or sell any user data to third parties. If you enable the Post-Alarm App Launcher, WakeUp Bell simply fires a standard
         Android launch intent to open the app you selected on your phone.
       </p>
       <p>You can delete your data at any time:</p>
       <ul>
-        <li>Remove individual alarms or registered QR/barcodes directly inside WakeUp Bell.</li>
+        <li>Remove individual alarms, saved location zones, or registered QR/barcodes directly inside WakeUp Bell.</li>
         <li>Clear all app data via <strong>Android Settings → Apps → WakeUp Bell → Storage → Clear data</strong>.</li>
         <li>Uninstalling WakeUp Bell permanently deletes all locally stored data from your device.</li>
       </ul>
 
-      <h3 id="children">4. Children's Privacy</h3>
+      <h3 id="children">5. Children's Privacy</h3>
       <p>
         WakeUp Bell is not directed toward children under the age of 13 and does not knowingly collect personal information from anyone.
       </p>
 
-      <h3 id="policy-updates">5. Changes to This Privacy Policy</h3>
+      <h3 id="policy-updates">6. Changes to This Privacy Policy</h3>
       <p>
         If we update WakeUp Bell's functionality or permissions in future releases, we will update this page and change the effective date shown at the top.
       </p>
@@ -577,15 +605,17 @@
 
       <h3>1. Intended Use &amp; User Responsibility</h3>
       <p>
-        WakeUp Bell is a personal alarm and productivity tool. Because alarms require completing your configured QR/barcode mission before stopping,
-        you are responsible for keeping a registered QR/barcode reachable, checking your device battery, and testing your alarm setup before relying on
-        time-sensitive schedules.
+        WakeUp Bell is a personal alarm and productivity tool. Because alarms may require completing your configured wake-up missions
+        (such as QR/barcode scanning with its built-in Walk Steps Backup, standalone Walk Steps, Math Solving, Phone Shake, or Memory Pattern Grid) before stopping,
+        and optional Location Guard alarms automatically pause when you are outside the configured area,
+        you are responsible for keeping a registered QR/barcode reachable, checking your device battery and GPS/location permissions, and testing your alarm setup before relying on
+        time-sensitive schedules. Temporary 60-second mute pauses alarm audio briefly while completing a mission and automatically resumes ringing if the mission is not completed.
       </p>
 
       <h3>2. Device &amp; Operating System Limitations</h3>
       <p>
         Android manufacturers apply different battery-optimization and background-execution rules. Please verify that required permissions
-        (Exact Alarms, Notifications, Camera, and Full-Screen Lock Wake) are granted in <strong>Anti-Cheat Protection</strong> for reliable ringing.
+        (Exact Alarms, Notifications, Camera, Full-Screen Lock Wake, and Location / Background Location if using Location Guard) are granted in <strong>Anti-Cheat Protection</strong> for reliable ringing.
       </p>
 
       <h3>3. Intellectual Property</h3>
